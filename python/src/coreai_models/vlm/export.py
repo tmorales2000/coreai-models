@@ -96,7 +96,10 @@ SUPPORTED_MODELS: dict[str, VLMSpec] = {
         image_mean=(0.0, 0.0, 0.0),  # CLIP-style no-op normalization
         image_std=(1.0, 1.0, 1.0),
         rescale_factor=1.0,
-        image_strategy="center_crop",
+        # FastVLM checkpoints set image_aspect_ratio "pad": training and ml-fastvlm's predict.py
+        # pad to a square with black fill (expand2square) before resizing, so center-cropping
+        # drops content the model was trained to see.
+        image_strategy="pad",
     ),
     "fastvlm-1.5b": VLMSpec(
         short_name="fastvlm-1.5b",
@@ -110,7 +113,7 @@ SUPPORTED_MODELS: dict[str, VLMSpec] = {
         image_mean=(0.0, 0.0, 0.0),
         image_std=(1.0, 1.0, 1.0),
         rescale_factor=1.0,
-        image_strategy="center_crop",
+        image_strategy="pad",
     ),
     "fastvlm-7b": VLMSpec(
         short_name="fastvlm-7b",
@@ -124,7 +127,7 @@ SUPPORTED_MODELS: dict[str, VLMSpec] = {
         image_mean=(0.0, 0.0, 0.0),
         image_std=(1.0, 1.0, 1.0),
         rescale_factor=1.0,
-        image_strategy="center_crop",
+        image_strategy="pad",
     ),
     "qwen3-vl": VLMSpec(
         short_name="qwen3-vl",
